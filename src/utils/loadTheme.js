@@ -48,13 +48,26 @@ export function loadTheme(config) {
       @font-face {
         font-family: '${mergedTheme.font.family.split(',')[0].trim().replace(/['"]/g, '')}';
         src: url('${mergedTheme.font.url}') format('${format}');
+        font-display: swap;
       }
     `;
     document.head.appendChild(style);
   } else {
+    const fontUrl = new URL(mergedTheme.font.url, window.location.href);
+    if (fontUrl.hostname === 'fonts.googleapis.com') {
+      if (!fontUrl.searchParams.has('display')) fontUrl.searchParams.set('display', 'swap');
+      if (!document.querySelector('link[rel="preconnect"][href="https://fonts.gstatic.com"]')) {
+        const preconnect = document.createElement('link');
+        preconnect.rel = 'preconnect';
+        preconnect.href = 'https://fonts.gstatic.com';
+        preconnect.crossOrigin = '';
+        document.head.appendChild(preconnect);
+      }
+    }
+
     const fontLink = document.createElement('link');
     fontLink.rel = 'stylesheet';
-    fontLink.href = mergedTheme.font.url;
+    fontLink.href = fontUrl.href;
     fontLink.setAttribute('data-theme-font', 'true');
     document.head.appendChild(fontLink);
   }

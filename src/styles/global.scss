@@ -16,6 +16,7 @@
 
 body {
   margin: 2rem 16rem;
+  font-size-adjust: from-font;
   @include mixins.theme(light);
 
   @include mixins.respond-to-max(xl) {
