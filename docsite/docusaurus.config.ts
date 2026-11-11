@@ -82,7 +82,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
-          editUrl: 'https://github.com/DeepanshKhurana/ode/tree/main/',
+          editUrl: 'https://github.com/DimwitLabs/ode/tree/main/',
         },
         blog: false,
         theme: {
@@ -131,7 +131,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/DeepanshKhurana/ode/',
+          href: 'https://github.com/DimwitLabs/ode/',
           label: 'GitHub',
           position: 'right',
         },
@@ -160,7 +160,7 @@ const config: Config = {
         {
           title: 'Links',
           items: [
-            { label: 'GitHub', href: 'https://github.com/DeepanshKhurana/ode/' },
+            { label: 'GitHub', href: 'https://github.com/DimwitLabs/ode/' },
             { label: 'GitHub Sponsors', href: 'https://github.com/sponsors/deepanshkhurana' },
             { label: 'Buy Me a Coffee', href: 'https://www.buymeacoffee.com/deepansh' },
           ],
