@@ -1,18 +1,14 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useSyncExternalStore } from "react";
 
 import lampOnSound from "../../assets/sfx/lamp-on.mp3";
 import lampOffSound from "../../assets/sfx/lamp-off.mp3";
 import { loadConfig } from "../../utils/loadConfig";
+import { getColorScheme, subscribe, toggleColorScheme } from "../../utils/colorScheme";
 
 import "./LampToggle.scss";
 
 function LampToggle() {
-  const [dark, setDark] = useState(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("ode-dark-mode") === "true";
-    }
-    return false;
-  });
+  const dark = useSyncExternalStore(subscribe, () => getColorScheme() === "dark");
   const [swing, setSwing] = useState(false);
   const [config, setConfig] = useState(null);
   const audioOnRef = useRef(null);
@@ -28,15 +24,6 @@ function LampToggle() {
   }, []);
 
   useEffect(() => {
-    if (dark) {
-      document.body.classList.add("dark");
-    } else {
-      document.body.classList.remove("dark");
-    }
-    localStorage.setItem("ode-dark-mode", dark);
-  }, [dark]);
-
-  useEffect(() => {
     if (!swing) return;
     const timeout = setTimeout(() => setSwing(false), 500);
     return () => clearTimeout(timeout);
@@ -44,7 +31,7 @@ function LampToggle() {
 
   const handleLampClick = () => {
     const wasLight = !dark;
-    setDark((d) => !d);
+    toggleColorScheme();
     setSwing(false);
     setTimeout(() => setSwing(true), 0);
 

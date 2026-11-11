@@ -71,7 +71,7 @@ ui:
 ```
 
 > [!WARNING]
-> The `defaultMode` only applies on first visit. After that, the user's lamp toggle preference is saved.
+> Without `defaultMode`, Ode follows the reader's system light or dark setting. With it, the site uses that mode instead. Either way, a reader who flips the lamp toggle keeps their choice until they flip it back.
 
 ## Partial Customization
 

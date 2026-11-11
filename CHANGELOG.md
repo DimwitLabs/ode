@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `skipToContent` label and a skip link to the main content. The article and the reader now sit in a `<main>` landmark, and the homepage sidebar is an `<aside>`.
 - Visible keyboard focus ring on links and buttons.
 
+### Changed
+
+- Dark mode now follows the reader's system setting by default. `ui.theme.defaultMode` replaces the system setting as the baseline instead of being written to storage on first visit.
+- The lamp toggle only saves a choice that differs from the baseline, so toggling back returns to following the system. Lamp choices saved by earlier versions are reset once, so every reader starts from the system or site default.
+- The page declares `color-scheme`, so scrollbars, form controls and the page background match the active mode, and the saved mode applies before the app renders.
+
 ### Fixed
 
 - Help links in the default intro and starter piece pointed to a `WRITING.md` that no longer exists at the repo root.

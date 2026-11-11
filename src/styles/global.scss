@@ -2,6 +2,18 @@
 @use "breakpoints";
 @use "mixins";
 
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+}
+
 body {
   margin: 2rem 16rem;
   @include mixins.theme(light);

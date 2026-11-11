@@ -1,3 +1,5 @@
+import { setSiteDefault } from "./colorScheme";
+
 const defaultTheme = "journal";
 
 const themeModules = import.meta.glob('../assets/themes/*.js', { eager: true });
@@ -74,13 +76,7 @@ export function loadTheme(config) {
     root.setProperty(`--color-${key}-dark`, value);
   });
 
-  if (defaultMode && !localStorage.getItem("ode-dark-mode")) {
-    const isDark = defaultMode === "dark";
-    localStorage.setItem("ode-dark-mode", isDark);
-    if (isDark) {
-      document.body.classList.add("dark");
-    }
-  }
+  setSiteDefault(defaultMode);
 
   return mergedTheme;
 }
