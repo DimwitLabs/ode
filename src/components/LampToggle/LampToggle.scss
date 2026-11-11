@@ -1,4 +1,3 @@
-@use "../../styles/variables";
 @use "../../styles/mixins";
 
 .lamp-toggle {
@@ -16,7 +15,8 @@
   .lamp-cord {
     width: 0.08rem;
     height: 1rem;
-    background: var(--color-grey);
+    // Keeps the pre-light-dark() dark look; the theme token would be grey.
+    background: var(--color-grey-light);
     margin-bottom: 0.25rem;
     transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
     flex-shrink: 0;
@@ -54,10 +54,6 @@
     order: 2;
     pointer-events: none;
     color: var(--color-secondary);
-
-    &.dark {
-      color: var(--color-secondary-dark);
-    }
 
     &.swing {
       animation: lamp-swing 0.5s;

@@ -82,7 +82,8 @@ export function loadTheme(config) {
   }
 
   Object.entries(mergedTheme.colors.light).forEach(([key, value]) => {
-    root.setProperty(`--color-${key}`, value);
+    root.setProperty(`--color-${key}-light`, value);
+    root.setProperty(`--color-${key}`, `light-dark(var(--color-${key}-light), var(--color-${key}-dark))`);
   });
 
   Object.entries(mergedTheme.colors.dark).forEach(([key, value]) => {

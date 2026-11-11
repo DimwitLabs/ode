@@ -1,4 +1,3 @@
-@use "../../styles/variables";
 @use "../../styles/mixins";
 
 .volumes {
@@ -7,10 +6,6 @@
   h4 {
     margin-bottom: 0.75rem;
     color: var(--color-primary);
-  }
-
-  body.dark & h4 {
-    color: var(--color-primary-dark);
   }
 }
 
@@ -32,10 +27,5 @@
     &:hover {
       border-bottom: 0.1rem solid currentColor;
     }
-  }
-
-  body.dark & .volume-link {
-    color: var(--color-secondary-dark);
-    border-bottom: 0.1rem solid var(--color-grey-dark);
   }
 }

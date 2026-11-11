@@ -17,11 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dark mode now follows the reader's system setting by default. `ui.theme.defaultMode` replaces the system setting as the baseline instead of being written to storage on first visit.
 - The lamp toggle only saves a choice that differs from the baseline, so toggling back returns to following the system. Lamp choices saved by earlier versions are reset once, so every reader starts from the system or site default.
 - The page declares `color-scheme`, so scrollbars, form controls and the page background match the active mode, and the saved mode applies before the app renders.
+- Theme colours switch between light and dark with CSS `light-dark()` instead of a `body.dark` class, so every colour follows `color-scheme` directly. Dark mode now needs Safari 17.5, Chrome 123 or Firefox 120 or newer; older browsers show the light theme.
 - `config.yaml` is preloaded from the HTML, and theme fonts use `font-display: swap` and `font-size-adjust` to reduce invisible text and layout shift.
 
 ### Fixed
 
 - Help links in the default intro and starter piece pointed to a `WRITING.md` that no longer exists at the repo root.
+- The underline on reader-list links now changes colour on hover in dark mode, as it does in light mode.
 - Links across the README, docs and docsite now point to `DimwitLabs/ode` instead of relying on the redirect from the old repo.
 
 ## [1.6.0] - 2026-10-06

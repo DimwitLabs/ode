@@ -47,7 +47,7 @@ function LampToggle() {
   return (
     <button type="button" className="lamp-toggle" onClick={handleLampClick}>
       <span className="lamp-cord" />
-      <span className={`lamp-bulb${dark ? " dark" : ""}${swing ? " swing" : ""}`}>
+      <span className={`lamp-bulb${swing ? " swing" : ""}`}>
         {dark ? (labels?.dusk || "Dusk") : (labels?.dawn || "Dawn")}
       </span>
       <span className="visually-hidden">

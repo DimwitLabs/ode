@@ -1,4 +1,3 @@
-@use "../../styles/variables";
 @use "../../styles/mixins";
 @use "../../styles/animations";
 
@@ -30,17 +29,9 @@ header.header-bar {
     font-size: calc(1rem * var(--font-scale, 1));
   }
 
-  body.dark & .collection-title {
-    color: var(--color-primary-dark);
-  }
-
   .separator {
     font-size: calc(1rem * var(--font-scale, 1));
     color: var(--color-grey);
-  }
-
-  body.dark & .separator {
-    color: var(--color-grey-dark);
   }
 
 
@@ -80,10 +71,6 @@ header.header-bar {
     margin: 0;
   }
 
-  body.dark & .site-author {
-    color: var(--color-primary-dark);
-  }
-
   .close-button {
     text-decoration: none;
     border: none;
@@ -104,10 +91,6 @@ header.header-bar {
       text-underline-offset: 0.5rem;
       animation: button-shake 0.5s;
     }
-  }
-
-  body.dark & .close-button {
-    color: var(--color-primary-dark);
   }
 
   .header-right {

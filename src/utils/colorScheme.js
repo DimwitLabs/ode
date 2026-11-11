@@ -39,7 +39,6 @@ export function getColorScheme() {
 function apply() {
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (meta) meta.content = override ?? siteDefault ?? "light dark";
-  document.body.classList.toggle("dark", getColorScheme() === "dark");
   listeners.forEach((listener) => listener());
 }
 

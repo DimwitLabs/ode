@@ -1,4 +1,3 @@
-@use "../../styles/variables";
 @use "../../styles/mixins";
 
 nav {
@@ -17,9 +16,10 @@ nav {
   }
 
   a {
-    color: var(--color-primary);
+    // Keeps the pre-light-dark() dark look; the theme tokens would be primary and grey.
+    color: light-dark(var(--color-primary-light), var(--color-text-dark));
     text-decoration: none;
-    border-bottom: 0.1rem solid var(--color-grey);
+    border-bottom: 0.1rem solid var(--color-grey-light);
     width: fit-content;
 
     &:hover {
@@ -39,9 +39,10 @@ nav {
     font-size: inherit;
     text-align: left;
     cursor: pointer;
-    color: var(--color-primary);
+    // Keeps the pre-light-dark() dark look; the theme tokens would be primary and grey.
+    color: light-dark(var(--color-primary-light), var(--color-text-dark));
     text-decoration: none;
-    border-bottom: 0.1rem solid var(--color-grey);
+    border-bottom: 0.1rem solid var(--color-grey-light);
     width: fit-content;
 
     &:hover {
@@ -50,9 +51,10 @@ nav {
   }
 
   .rss-link {
-    color: var(--color-primary);
+    // Keeps the pre-light-dark() dark look; the theme tokens would be primary and grey.
+    color: light-dark(var(--color-primary-light), var(--color-text-dark));
     text-decoration: none;
-    border-bottom: 0.1rem solid var(--color-grey);
+    border-bottom: 0.1rem solid var(--color-grey-light);
     width: fit-content;
 
     &:hover {

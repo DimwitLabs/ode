@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var scheme = localStorage.getItem("ode-color-scheme");
+        if (scheme === "light" || scheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/ico" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content="Ode" />
@@ -10,17 +18,6 @@
     <title>Ode</title>
   </head>
   <body>
-    <script>
-      try {
-        var scheme = localStorage.getItem("ode-color-scheme");
-        if (scheme === "light" || scheme === "dark") {
-          document.querySelector('meta[name="color-scheme"]').content = scheme;
-        }
-        if (scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
-          document.body.classList.add("dark");
-        }
-      } catch (e) {}
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

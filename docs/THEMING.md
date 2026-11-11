@@ -71,7 +71,7 @@ ui:
 ```
 
 > [!WARNING]
-> Without `defaultMode`, Ode follows the reader's system light or dark setting. With it, the site uses that mode instead. Either way, a reader who flips the lamp toggle keeps their choice until they flip it back.
+> Without `defaultMode`, Ode follows the reader's system light or dark setting. With it, the site uses that mode instead. Either way, a reader who flips the lamp toggle keeps their choice until they flip it back. Dark mode needs Safari 17.5, Chrome 123 or Firefox 120 or newer; older browsers show the light theme.
 
 ## Partial Customization
 

@@ -1,5 +1,4 @@
 @use "breakpoints";
-@use "variables";
 @use "sass:map";
 
 @mixin respond-to($breakpoint) {
@@ -19,15 +18,5 @@
     }
   } @else {
     @warn "Breakpoint `#{$breakpoint}` not found in $breakpoints map.";
-  }
-}
-
-@mixin theme($mode: light) {
-  @if $mode == light {
-    color: var(--color-text);
-    background: var(--color-background);
-  } @else if $mode == dark {
-    color: var(--color-text-dark);
-    background: var(--color-background-dark);
   }
 }
