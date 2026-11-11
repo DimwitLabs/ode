@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The lamp toggle only saves a choice that differs from the baseline, so toggling back returns to following the system. Lamp choices saved by earlier versions are reset once, so every reader starts from the system or site default.
 - The page declares `color-scheme`, so scrollbars, form controls and the page background match the active mode, and the saved mode applies before the app renders.
 - Theme colours switch between light and dark with CSS `light-dark()` instead of a `body.dark` class, so every colour follows `color-scheme` directly. Dark mode now needs Safari 17.5, Chrome 123 or Firefox 120 or newer; older browsers show the light theme.
-- `config.yaml` is preloaded from the HTML, and theme fonts use `font-display: swap` and `font-size-adjust` to reduce invisible text and layout shift.
+- `config.yaml` is preloaded from the HTML, and theme fonts use `font-display: swap` to reduce invisible text.
 
 ### Fixed
 
