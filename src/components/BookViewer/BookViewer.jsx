@@ -5,6 +5,14 @@ import { loadConfig } from '../../utils/loadConfig';
 import './BookViewer.scss';
 import Spinner from '../Spinner/Spinner';
 
+function ReaderShell({ children }) {
+  return (
+    <main id="content" tabIndex={-1} className="book-viewer">
+      <div className="book-viewer-content">{children}</div>
+    </main>
+  );
+}
+
 function BookViewer() {
   const { collection } = useParams();
   const [searchParams] = useSearchParams();
@@ -237,11 +245,9 @@ function BookViewer() {
 
   if (loading || !pagesIndex || !collectionsIndex || !piecesIndex || !config) {
     return (
-      <div className="book-viewer">
-        <div className="book-viewer-content">
-          <Spinner />
-        </div>
-      </div>
+      <ReaderShell>
+        <Spinner />
+      </ReaderShell>
     );
   }
 
@@ -249,12 +255,10 @@ function BookViewer() {
   
   if (!currentCollection || currentCollection.pieces.length === 0) {
     return (
-      <div className="book-viewer">
-        <div className="book-viewer-content">
-          <h1>{collection}</h1>
-          <p>{config?.ui?.labels?.noContent || 'No pieces found in this collection.'}</p>
-        </div>
-      </div>
+      <ReaderShell>
+        <h1>{collection}</h1>
+        <p>{config?.ui?.labels?.noContent || 'No pieces found in this collection.'}</p>
+      </ReaderShell>
     );
   }
 
@@ -263,11 +267,9 @@ function BookViewer() {
   
   if (!currentPieceData) {
     return (
-      <div className="book-viewer">
-        <div className="book-viewer-content">
-          <p>{config?.ui?.labels?.errorLoading || 'Error loading content.'}</p>
-        </div>
-      </div>
+      <ReaderShell>
+        <p>{config?.ui?.labels?.errorLoading || 'Error loading content.'}</p>
+      </ReaderShell>
     );
   }
 
@@ -286,65 +288,63 @@ function BookViewer() {
   const allowBreaks = contentLength > 1200;
 
   return (
-    <div className="book-viewer">
-      <div className="book-viewer-content">
-        <div className="page-navigation page-navigation-top">
-          <button 
-            className="nav-button prev" 
-            onClick={handlePrevious}
-            disabled={disablePrevious}
-          >
-            {config?.ui?.labels?.previous || 'Previous'}
-          </button>
-          <span className="page-counter">
-            {config?.ui?.labels?.page || 'Page'} {absolutePosition} {config?.ui?.labels?.of || 'of'} {totalCollectionPositions}
-          </span>
-          <button 
-            className="nav-button next" 
-            onClick={handleNext}
-            disabled={disableNext}
-          >
-            {config?.ui?.labels?.next || 'Next'}
-          </button>
-        </div>
-        <div className="reading-panes">
-          <article className="piece-article">
-            <div className={`page-content ${allowBreaks ? 'allow-breaks' : ''}`}>
-              {showTitle && pieceMetadata && (
-                <div className="piece-header">
-                  <Link to={`/${currentPieceSlug}`} className="piece-title-link">
-                    <h2 className="piece-title">{pieceMetadata.title}</h2>
-                  </Link>
-                  <div className="piece-meta">
-                    <span className="piece-date">{pieceMetadata.date}</span>
-                  </div>
-                </div>
-              )}
-              <ReactMarkdown>{positionData.content}</ReactMarkdown>
-            </div>
-          </article>
-        </div>
-        <div className="page-navigation">
-          <button 
-            className="nav-button prev" 
-            onClick={handlePrevious}
-            disabled={disablePrevious}
-          >
-            {config?.ui?.labels?.previous || 'Previous'}
-          </button>
-          <span className="page-counter">
-            {config?.ui?.labels?.page || 'Page'} {absolutePosition} {config?.ui?.labels?.of || 'of'} {totalCollectionPositions}
-          </span>
-          <button 
-            className="nav-button next" 
-            onClick={handleNext}
-            disabled={disableNext}
-          >
-            {config?.ui?.labels?.next || 'Next'}
-          </button>
-        </div>
+    <ReaderShell>
+      <div className="page-navigation page-navigation-top">
+        <button 
+          className="nav-button prev" 
+          onClick={handlePrevious}
+          disabled={disablePrevious}
+        >
+          {config?.ui?.labels?.previous || 'Previous'}
+        </button>
+        <span className="page-counter">
+          {config?.ui?.labels?.page || 'Page'} {absolutePosition} {config?.ui?.labels?.of || 'of'} {totalCollectionPositions}
+        </span>
+        <button 
+          className="nav-button next" 
+          onClick={handleNext}
+          disabled={disableNext}
+        >
+          {config?.ui?.labels?.next || 'Next'}
+        </button>
       </div>
-    </div>
+      <div className="reading-panes">
+        <article className="piece-article">
+          <div className={`page-content ${allowBreaks ? 'allow-breaks' : ''}`}>
+            {showTitle && pieceMetadata && (
+              <div className="piece-header">
+                <Link to={`/${currentPieceSlug}`} className="piece-title-link">
+                  <h2 className="piece-title">{pieceMetadata.title}</h2>
+                </Link>
+                <div className="piece-meta">
+                  <span className="piece-date">{pieceMetadata.date}</span>
+                </div>
+              </div>
+            )}
+            <ReactMarkdown>{positionData.content}</ReactMarkdown>
+          </div>
+        </article>
+      </div>
+      <div className="page-navigation">
+        <button 
+          className="nav-button prev" 
+          onClick={handlePrevious}
+          disabled={disablePrevious}
+        >
+          {config?.ui?.labels?.previous || 'Previous'}
+        </button>
+        <span className="page-counter">
+          {config?.ui?.labels?.page || 'Page'} {absolutePosition} {config?.ui?.labels?.of || 'of'} {totalCollectionPositions}
+        </span>
+        <button 
+          className="nav-button next" 
+          onClick={handleNext}
+          disabled={disableNext}
+        >
+          {config?.ui?.labels?.next || 'Next'}
+        </button>
+      </div>
+    </ReaderShell>
   );
 }
 

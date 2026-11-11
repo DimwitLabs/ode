@@ -20,6 +20,11 @@ function RemoveTrailingSlash() {
   return null;
 }
 
+function focusContent(event) {
+  event.preventDefault();
+  document.getElementById("content")?.focus();
+}
+
 function Layout() {
   const [config, setConfig] = useState(null);
   const [error, setError] = useState(null);
@@ -48,6 +53,9 @@ function Layout() {
   return (
     <BrowserRouter>
       <div>
+        <a href="#content" className="skip-link visually-hidden" onClick={focusContent}>
+          {config?.ui?.labels?.skipToContent || "Skip to content"}
+        </a>
         <Header config={config} />
         <RemoveTrailingSlash />
         <Routes>

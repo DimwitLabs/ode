@@ -16,7 +16,7 @@ div.home-view {
   }
 }
 
-div.sidebar {
+.sidebar {
   flex: 1.5;
   min-width: 14rem;
   max-width: 20rem;
@@ -35,4 +35,9 @@ div.sidebar {
   > p {
     margin-top: 0;
   }
+}
+
+div.home-view > main {
+  width: 100%;
+  max-width: 56.25rem;
 }

@@ -13,13 +13,15 @@ function HomeView({ config }) {
   const fullTitle = author ? `${siteTitle} by ${author}` : siteTitle;
   
   return <div className='home-view'>
-    <div className='sidebar'>
+    <aside className='sidebar'>
       <Navigation />
       <Intro />
       <WordsWasted />
       <Volumes />
-    </div>
-    <HomepageViewer siteTitle={fullTitle} siteTagline={siteTagline} />
+    </aside>
+    <main id="content" tabIndex={-1}>
+      <HomepageViewer siteTitle={fullTitle} siteTagline={siteTagline} />
+    </main>
   </div>;
 }
 

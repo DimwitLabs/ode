@@ -145,6 +145,40 @@ body {
   }
 }
 
+:where(a:any-link, button):focus-visible {
+  outline: 0.1rem solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden:not(:focus-within, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1001;
+  padding: 0.5rem 1rem;
+  background: var(--color-background);
+
+  body.dark & {
+    background: var(--color-background-dark);
+  }
+}
+
 body.reading-mode {
   height: 100vh;
   overflow: hidden;

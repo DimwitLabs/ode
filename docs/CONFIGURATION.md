@@ -42,6 +42,7 @@ ui:
     new: "New"
     rss: "RSS Feed"
     close: "Close"
+    skipToContent: "Skip to content"
   lowercase: false  # Make all labels lowercase
   wordsWasted: "{words} words wasted across {pieces} pieces."
 ```

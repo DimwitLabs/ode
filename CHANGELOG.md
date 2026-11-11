@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `skipToContent` label and a skip link to the main content. The article and the reader now sit in a `<main>` landmark, and the homepage sidebar is an `<aside>`.
+- Visible keyboard focus ring on links and buttons.
+
 ### Fixed
 
 - Help links in the default intro and starter piece pointed to a `WRITING.md` that no longer exists at the repo root.

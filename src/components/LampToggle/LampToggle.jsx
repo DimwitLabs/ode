@@ -55,15 +55,16 @@ function LampToggle() {
     }
   };
 
+  const labels = config?.ui?.labels;
+
   return (
-    <button
-      className="lamp-toggle"
-      onClick={handleLampClick}
-      aria-label={dark ? (config?.ui?.labels?.lightMode || "Switch to light mode") : (config?.ui?.labels?.darkMode || "Switch to dark mode")}
-    >
-      <div className="lamp-cord" />
+    <button type="button" className="lamp-toggle" onClick={handleLampClick}>
+      <span className="lamp-cord" />
       <span className={`lamp-bulb${dark ? " dark" : ""}${swing ? " swing" : ""}`}>
-        {dark ? (config?.ui?.labels?.dusk || "Dusk") : (config?.ui?.labels?.dawn || "Dawn")}
+        {dark ? (labels?.dusk || "Dusk") : (labels?.dawn || "Dawn")}
+      </span>
+      <span className="visually-hidden">
+        {dark ? (labels?.lightMode || "Switch to light mode") : (labels?.darkMode || "Switch to dark mode")}
       </span>
     </button>
   );
